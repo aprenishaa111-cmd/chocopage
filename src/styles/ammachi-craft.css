@@ -1,0 +1,1076 @@
+/* ============================================================
+   AMMACHI'S RECIPE — THE CRAFT (3-step scroll journey)
+   ============================================================ */
+.ac-section {
+  --ac-cream: #fff3df;
+  --ac-cream-soft: #fff9ef;
+  --ac-chilli: #a8161a;
+  --ac-chilli-deep: #760f13;
+  --ac-turmeric: #f2b53a;
+  --ac-ink: #2a140e;
+  --ac-ink-soft: rgba(42, 20, 14, 0.72);
+  --ac-ink-faint: rgba(42, 20, 14, 0.52);
+  position: relative;
+  background: var(--ac-cream);
+  color: var(--ac-ink);
+  font-family: var(--font-sans);
+  isolation: isolate;
+}
+
+.ac-scroller {
+  position: relative;
+  height: 400vh;
+  height: 400svh;
+}
+
+.ac-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(48% 56% at 91% 8%, rgba(242, 181, 58, 0.3), transparent 68%),
+    radial-gradient(42% 52% at 4% 98%, rgba(168, 22, 26, 0.11), transparent 72%),
+    linear-gradient(180deg, #fff3df 0%, #fff3df 76%, #fbf5ec 100%);
+}
+
+.ac-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.ac-pin::after {
+  content: "";
+  position: absolute;
+  top: -18rem;
+  right: -15rem;
+  z-index: 0;
+  width: 42rem;
+  height: 42rem;
+  border: 1px dashed rgba(168, 22, 26, 0.17);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 4.5rem rgba(242, 181, 58, 0.07),
+    inset 0 0 0 9rem rgba(168, 22, 26, 0.035);
+  pointer-events: none;
+}
+
+.ac-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  align-items: stretch;
+  gap: clamp(2rem, 4.4vw, 4.75rem);
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  margin-inline: auto;
+  padding: clamp(5.1rem, 8.4vh, 6.3rem) clamp(1.25rem, 4vw, 4.25rem) clamp(1rem, 2.4vh, 2rem);
+}
+
+/* ---------------- copy column ---------------- */
+.ac-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ac-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: clamp(0.6rem, 0.75vw, 0.68rem);
+  font-weight: 800;
+  letter-spacing: 0.21em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ac-chilli);
+}
+
+.ac-kicker-index {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.08rem;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+  color: var(--ac-ink);
+}
+
+.ac-kicker-rule {
+  width: 1.9rem;
+  height: 1px;
+  flex: none;
+  background: var(--ac-chilli);
+  opacity: 0.5;
+}
+
+.ac-title {
+  margin: clamp(0.65rem, 1.3vw, 1rem) 0 0;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: clamp(2.1rem, 3.8vw, 3.9rem);
+  line-height: 0.97;
+  letter-spacing: -0.034em;
+  color: var(--ac-ink);
+  font-variation-settings:
+    "opsz" 144,
+    "SOFT" 45,
+    "WONK" 1;
+  text-wrap: balance;
+}
+
+.ac-title em {
+  padding-right: 0.04em;
+  font-style: italic;
+  font-weight: 340;
+  color: var(--ac-chilli);
+}
+
+.ac-panels {
+  display: grid;
+  width: 100%;
+  margin-top: clamp(0.95rem, 2.2vh, 1.65rem);
+}
+
+.ac-panel {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  will-change: opacity, transform;
+}
+
+.ac-panel-2,
+.ac-panel-3 {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ac-step-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  margin: 0 0 clamp(0.45rem, 1vh, 0.7rem);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--ac-chilli);
+}
+
+.ac-step-label span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.64rem;
+  border-radius: 999px;
+  background: var(--ac-chilli);
+  color: var(--ac-cream);
+  font-size: 0.56rem;
+  letter-spacing: 0.13em;
+}
+
+.ac-panel h3,
+.ac-static-step h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: clamp(1.55rem, 2.5vw, 2.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ac-ink);
+  text-wrap: balance;
+}
+
+.ac-panel h3 em,
+.ac-static-step h3 em {
+  padding-right: 0.03em;
+  font-style: italic;
+  font-weight: 340;
+  color: var(--ac-chilli);
+}
+
+.ac-body {
+  max-width: 32rem;
+  margin: clamp(0.6rem, 1.5vh, 1rem) 0 0;
+  font-size: clamp(0.9rem, 1vw, 1.02rem);
+  line-height: 1.72;
+  color: var(--ac-ink-soft);
+}
+
+.ac-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: clamp(0.75rem, 1.7vh, 1.15rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ac-notes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.43rem 0.78rem;
+  border: 1px solid rgba(168, 22, 26, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.52);
+  font-size: 0.59rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #6d2a16;
+}
+
+.ac-notes li::before {
+  content: "";
+  width: 0.35rem;
+  height: 0.35rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ac-turmeric);
+  box-shadow: 0 0 0 2px rgba(168, 22, 26, 0.1);
+}
+
+.ac-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: clamp(0.8rem, 1.8vh, 1.2rem);
+  padding: 0.84rem 1.3rem;
+  border-radius: 999px;
+  background: var(--ac-chilli);
+  color: var(--ac-cream);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 0 16px 30px -18px rgba(168, 22, 26, 0.82);
+  transition:
+    background 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.ac-cta svg {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ac-cta:hover {
+  background: #8c1014;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 34px -18px rgba(168, 22, 26, 0.88);
+}
+
+.ac-cta:hover svg {
+  transform: translateY(2px);
+}
+
+/* three-step rail */
+.ac-rail {
+  display: grid;
+  grid-template-columns: 1fr 1.16fr 1fr;
+  gap: clamp(0.55rem, 1.15vw, 0.9rem);
+  width: 100%;
+  max-width: 33rem;
+  margin-top: clamp(1rem, 2.5vh, 1.75rem);
+}
+
+.ac-rail-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.ac-rail-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.42rem;
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ac-ink-faint);
+  transition: color 0.35s ease;
+}
+
+.ac-rail-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+.ac-rail-step.is-active .ac-rail-top {
+  color: var(--ac-chilli);
+}
+
+.ac-rail-line {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(168, 22, 26, 0.13);
+}
+
+.ac-rail-line i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ac-chilli), var(--ac-turmeric));
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.ac-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1.2rem;
+  width: 100%;
+  max-width: 33rem;
+  margin-top: clamp(0.75rem, 1.8vh, 1.15rem);
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(168, 22, 26, 0.13);
+}
+
+.ac-foot-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ac-ink-faint);
+}
+
+.ac-foot-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ac-chilli);
+  box-shadow: 0 0 0 3px rgba(168, 22, 26, 0.12);
+}
+
+.ac-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-bottom: 0.12rem;
+  border-bottom: 1px solid rgba(168, 22, 26, 0.35);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ac-chilli);
+  transition:
+    border-color 0.3s ease,
+    gap 0.3s ease;
+}
+
+.ac-skip:hover {
+  gap: 0.55rem;
+  border-color: var(--ac-chilli);
+}
+
+/* ---------------- visual column ---------------- */
+.ac-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.5vh, 1rem);
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.ac-frame {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 243, 223, 0.72);
+  border-radius: clamp(140px, 15.5vw, 236px) clamp(140px, 15.5vw, 236px) clamp(22px, 2.3vw, 36px)
+    clamp(22px, 2.3vw, 36px);
+  background:
+    radial-gradient(80% 70% at 50% 38%, #a8161a 0%, #7a1014 70%, #5b0b0f 100%);
+  box-shadow:
+    0 0 0 1px rgba(168, 22, 26, 0.12),
+    0 46px 90px -44px rgba(94, 13, 16, 0.62);
+}
+
+.ac-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid rgba(255, 243, 223, 0.42);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 7px rgba(255, 243, 223, 0.08),
+    inset 0 -70px 90px -70px rgba(24, 5, 6, 0.55);
+  pointer-events: none;
+}
+
+.ac-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ac-sources {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ac-sources video {
+  width: 1px;
+  height: 1px;
+  object-fit: contain;
+}
+
+.ac-frame-top {
+  position: absolute;
+  top: clamp(0.8rem, 1.8vw, 1.4rem);
+  left: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 0.92rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 243, 223, 0.25);
+  border-radius: 999px;
+  background: rgba(45, 9, 10, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ac-cream);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -16px rgba(20, 3, 4, 0.75);
+}
+
+.ac-frame-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ac-turmeric);
+  box-shadow: 0 0 0 3px rgba(242, 181, 58, 0.22);
+}
+
+.ac-frame-top-extra {
+  color: rgba(255, 243, 223, 0.72);
+}
+
+.ac-scene-chip {
+  position: absolute;
+  right: clamp(0.8rem, 1.9vw, 1.45rem);
+  bottom: clamp(0.8rem, 1.9vw, 1.4rem);
+  z-index: 4;
+  max-width: min(68%, 21rem);
+  padding: 0.56rem 0.92rem;
+  border: 1px solid rgba(255, 243, 223, 0.2);
+  border-radius: 999px;
+  background: rgba(35, 9, 8, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--ac-cream);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.84rem, 1.05vw, 1rem);
+  line-height: 1.25;
+  text-align: right;
+  box-shadow: 0 12px 26px -18px rgba(20, 3, 4, 0.8);
+}
+
+/* craft progress meter */
+.ac-meter {
+  flex: none;
+  padding-inline: 0.15rem;
+}
+
+.ac-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.48rem;
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--ac-ink-faint);
+}
+
+.ac-meter-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex: none;
+  color: var(--ac-chilli);
+}
+
+.ac-meter-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.ac-meter-value b {
+  margin-right: 0.22rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ac-ink);
+}
+
+.ac-meter-track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(168, 22, 26, 0.12);
+  box-shadow: inset 0 1px 2px rgba(42, 20, 14, 0.12);
+}
+
+.ac-meter-track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: rgba(255, 243, 223, 0.62);
+}
+
+.ac-meter-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ac-chilli) 0%, #d9541b 58%, var(--ac-turmeric) 100%);
+  box-shadow: 0 0 18px rgba(242, 181, 58, 0.5);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.ac-meter-bar-full {
+  transform: scaleX(1);
+}
+
+/* ============================================================
+   REDUCED-MOTION STATIC LAYOUT
+   ============================================================ */
+.ac-section-static {
+  padding-block: clamp(3.25rem, 6.5vw, 6rem);
+  background:
+    radial-gradient(46% 56% at 92% 4%, rgba(242, 181, 58, 0.28), transparent 68%),
+    radial-gradient(40% 48% at 2% 100%, rgba(168, 22, 26, 0.1), transparent 72%),
+    linear-gradient(180deg, #fff3df 0%, #fff3df 82%, #fbf5ec 100%);
+}
+
+.ac-static-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+.ac-static-copy {
+  min-width: 0;
+}
+
+.ac-static-lead {
+  max-width: 31rem;
+  margin: 1.05rem 0 0;
+  font-size: clamp(0.94rem, 1.05vw, 1.04rem);
+  line-height: 1.72;
+  color: var(--ac-ink-soft);
+}
+
+.ac-static-steps {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: clamp(1.25rem, 2.6vw, 1.8rem);
+}
+
+.ac-static-step {
+  padding: clamp(1rem, 1.8vw, 1.35rem) clamp(1.05rem, 1.9vw, 1.45rem);
+  border: 1px solid rgba(168, 22, 26, 0.14);
+  border-radius: 22px;
+  background: rgba(255, 252, 246, 0.5);
+}
+
+.ac-static-step .ac-panel {
+  position: static;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+.ac-static-step h3 {
+  font-size: clamp(1.4rem, 2.1vw, 1.95rem);
+}
+
+.ac-static-step .ac-cta {
+  margin-top: 1rem;
+}
+
+.ac-static-gallery {
+  display: grid;
+  gap: clamp(0.75rem, 1.6vw, 1.1rem);
+  min-width: 0;
+}
+
+.ac-static-gallery figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #7a1014;
+  box-shadow: 0 36px 70px -46px rgba(94, 13, 16, 0.6);
+}
+
+.ac-static-jar {
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 243, 223, 0.7);
+  border-radius: clamp(110px, 14vw, 190px) clamp(110px, 14vw, 190px) 26px 26px;
+}
+
+.ac-static-jar img,
+.ac-static-pair img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ac-static-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.75rem, 1.6vw, 1.1rem);
+}
+
+.ac-static-pair figure {
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 243, 223, 0.65);
+  border-radius: 22px;
+}
+
+.ac-static-gallery figcaption {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.7rem;
+  z-index: 2;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(255, 243, 223, 0.2);
+  border-radius: 999px;
+  background: rgba(35, 9, 8, 0.68);
+  color: var(--ac-cream);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.ac-static-meter {
+  padding: 0.95rem 1.1rem 1rem;
+  border: 1px solid rgba(168, 22, 26, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 252, 246, 0.52);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .ac-inner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.5rem, 3.2vw, 2.5rem);
+  }
+
+  .ac-title {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .ac-panel h3 {
+    font-size: clamp(1.45rem, 2.35vw, 2.05rem);
+  }
+
+  .ac-static-step h3 {
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+  }
+
+  .ac-body {
+    font-size: 0.9rem;
+    line-height: 1.64;
+  }
+}
+
+@media (max-width: 900px) {
+  .ac-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    align-items: stretch;
+    gap: clamp(0.6rem, 1.6vh, 1.05rem);
+    padding-top: clamp(4.65rem, 8.5vh, 5.4rem);
+    padding-bottom: clamp(0.7rem, 1.8vh, 1.1rem);
+  }
+
+  .ac-visual {
+    order: 1;
+    height: 100%;
+    gap: 0.55rem;
+    justify-content: flex-end;
+  }
+
+  .ac-copy {
+    order: 2;
+    justify-content: center;
+  }
+
+  .ac-title {
+    display: none;
+  }
+
+  .ac-kicker {
+    gap: 0.55rem;
+    font-size: clamp(0.52rem, 2vw, 0.6rem);
+    letter-spacing: 0.17em;
+  }
+
+  .ac-kicker-index {
+    font-size: 0.95rem;
+  }
+
+  .ac-kicker-rule {
+    width: 1.3rem;
+  }
+
+  .ac-frame {
+    border-radius: clamp(104px, 21vw, 182px) clamp(104px, 21vw, 182px) 22px 22px;
+  }
+
+  .ac-frame-top {
+    top: 0.62rem;
+    padding: 0.4rem 0.72rem;
+    font-size: clamp(0.47rem, 1.7vw, 0.55rem);
+    letter-spacing: 0.12em;
+  }
+
+  .ac-frame-top-extra {
+    display: none;
+  }
+
+  .ac-scene-chip {
+    right: 0.65rem;
+    bottom: 0.65rem;
+    max-width: 78%;
+    padding: 0.42rem 0.68rem;
+    font-size: clamp(0.7rem, 2.5vw, 0.86rem);
+  }
+
+  .ac-meter-head {
+    margin-bottom: 0.34rem;
+    font-size: clamp(0.5rem, 1.8vw, 0.58rem);
+    letter-spacing: 0.11em;
+  }
+
+  .ac-meter-title svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .ac-meter-value b {
+    font-size: 0.86rem;
+  }
+
+  .ac-meter-track {
+    height: 6px;
+  }
+
+  .ac-panels {
+    margin-top: 0.42rem;
+  }
+
+  .ac-step-label {
+    gap: 0.45rem;
+    margin-bottom: 0.34rem;
+    font-size: clamp(0.5rem, 1.75vw, 0.58rem);
+    letter-spacing: 0.14em;
+  }
+
+  .ac-step-label span {
+    padding: 0.24rem 0.52rem;
+    font-size: clamp(0.47rem, 1.65vw, 0.54rem);
+  }
+
+  .ac-panel h3 {
+    font-size: clamp(1.32rem, 5.4vw, 2rem);
+    line-height: 1.02;
+  }
+
+  .ac-body {
+    max-width: none;
+    margin-top: clamp(0.32rem, 1vh, 0.55rem);
+    font-size: clamp(0.78rem, 2.75vw, 0.93rem);
+    line-height: 1.56;
+  }
+
+  .ac-notes {
+    display: none;
+  }
+
+  .ac-cta {
+    margin-top: clamp(0.45rem, 1.2vh, 0.7rem);
+    padding: 0.62rem 1rem;
+    font-size: clamp(0.52rem, 1.8vw, 0.6rem);
+    letter-spacing: 0.13em;
+  }
+
+  .ac-rail {
+    gap: clamp(0.4rem, 1.5vw, 0.6rem);
+    max-width: none;
+    margin-top: clamp(0.5rem, 1.4vh, 0.8rem);
+  }
+
+  .ac-rail-step {
+    gap: 0.3rem;
+  }
+
+  .ac-rail-top {
+    gap: 0.32rem;
+    font-size: clamp(0.48rem, 1.7vw, 0.56rem);
+    letter-spacing: 0.08em;
+  }
+
+  .ac-rail-num {
+    font-size: 0.8rem;
+  }
+
+  .ac-rail-line {
+    height: 3px;
+  }
+
+  .ac-foot {
+    display: none;
+  }
+
+  .ac-section-static .ac-static-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+
+  .ac-section-static .ac-title {
+    display: block;
+    margin-top: 0.7rem;
+    font-size: clamp(2.05rem, 8vw, 3rem);
+  }
+
+  .ac-static-gallery {
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .ac-static-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .ac-static-gallery figcaption {
+    font-size: 0.48rem;
+    padding: 0.32rem 0.55rem;
+  }
+
+  .ac-static-jar {
+    border-radius: 90px 90px 20px 20px;
+  }
+}
+
+/* Compact phones in portrait: keep the jar prominent and trim spacing. */
+@media (max-width: 380px) {
+  .ac-inner {
+    padding-top: clamp(4.45rem, 8vh, 5rem);
+    gap: 0.5rem;
+  }
+
+  .ac-kicker {
+    letter-spacing: 0.13em;
+  }
+
+  .ac-panel h3 {
+    font-size: clamp(1.22rem, 5.4vw, 1.5rem);
+  }
+
+  .ac-static-step h3 {
+    font-size: clamp(1.25rem, 5.2vw, 1.55rem);
+  }
+
+  .ac-rail-top {
+    gap: 0.26rem;
+    font-size: 0.47rem;
+    letter-spacing: 0.06em;
+  }
+
+  .ac-rail-num {
+    font-size: 0.76rem;
+  }
+
+  .ac-body {
+    font-size: clamp(0.74rem, 2.8vw, 0.82rem);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ac-step-label {
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Phones held sideways: fall back to the compact two-column stage. */
+@media (max-width: 900px) and (max-height: 520px) and (min-width: 600px) {
+  .ac-inner {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 1rem;
+    padding-top: 4.3rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .ac-copy {
+    order: 1;
+    justify-content: center;
+  }
+
+  .ac-visual {
+    order: 2;
+    height: 100%;
+    gap: 0.4rem;
+  }
+
+  .ac-title,
+  .ac-kicker,
+  .ac-notes,
+  .ac-foot,
+  .ac-rail {
+    display: none;
+  }
+
+  .ac-panels {
+    margin-top: 0;
+  }
+
+  .ac-step-label {
+    margin-bottom: 0.25rem;
+  }
+
+  .ac-panel h3 {
+    font-size: clamp(1.1rem, 2.6vw, 1.45rem);
+  }
+
+  .ac-body {
+    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    line-height: 1.48;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ac-cta {
+    margin-top: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.52rem;
+  }
+
+  .ac-frame {
+    border-radius: 96px 96px 18px 18px;
+  }
+
+  .ac-frame-top {
+    top: 0.4rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .ac-scene-chip {
+    right: 0.55rem;
+    bottom: 0.55rem;
+    padding: 0.34rem 0.58rem;
+    font-size: 0.7rem;
+  }
+
+  .ac-meter-head {
+    margin-bottom: 0.26rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-panel {
+    will-change: auto;
+  }
+
+  .ac-cta,
+  .ac-skip {
+    transition: none;
+  }
+}
